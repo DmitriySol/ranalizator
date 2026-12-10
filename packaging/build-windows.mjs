@@ -10,6 +10,8 @@ process.chdir(root);
 if (process.platform !== 'win32' || process.arch !== 'x64') {
   throw new Error('Для сборки нужен компьютер Windows x64 с Node.js x64.');
 }
+const appVersion = JSON.parse(await readFile('package.json', 'utf8')).version;
+if (!/^\d+\.\d+\.\d+$/.test(appVersion)) throw new Error('Некорректная версия приложения');
 const work = path.resolve('.ran-build');
 const iscc = [process.env.ISCC, ...['ProgramFiles(x86)', 'ProgramFiles', 'LOCALAPPDATA']
   .filter(key => process.env[key]).map(key => path.join(process.env[key],
@@ -60,7 +62,7 @@ async function stageRuntime(channel, arch, version) {
   await cp(path.join(work, 'ui-' + channel), path.join(app, 'dist'), { recursive: true });
   await cp('electron', path.join(app, 'electron'), { recursive: true });
   await writeFile(path.join(app, 'package.json'), JSON.stringify({
-    name: 'ranalizator-universal', version: '1.1.0', main: 'electron/main.cjs'
+    name: 'ranalizator-universal', version: appVersion, main: 'electron/main.cjs'
   }, null, 2));
 }
 
@@ -69,7 +71,7 @@ const lockPath = path.join(work, 'build.lock');
 const lock = await open(lockPath, 'wx');
 try {
   const npm = (...args) => run(process.execPath, [process.env.npm_execpath, ...args]);
-  run(process.execPath, ['--test', 'tests/geometry-and-contour.mjs', 'tests/installer-matrix.mjs']);
+  run(process.execPath, ['--test', 'tests/geometry-and-contour.mjs', 'tests/installer-matrix.mjs', 'tests/startup-updater.cjs']);
   const cssTools = path.join(work, 'css-tools');
   await mkdir(cssTools, { recursive: true });
   await writeFile(path.join(cssTools, 'package.json'), JSON.stringify({private: true, dependencies: {tailwindcss: '3.4.17'}}));
@@ -85,8 +87,8 @@ try {
       await stageRuntime(channel, arch, version);
     }
   }
-  run(iscc, ['packaging/Setup.iss']);
-  const setup = path.resolve('release/Ranalizator-Setup-1.1.0.exe');
+  run(iscc, ['/DAppRelease=' + appVersion, 'packaging/Setup.iss']);
+  const setup = path.resolve('release/Ranalizator-Setup-' + appVersion + '.exe');
   await writeFile(setup + '.sha256', sha256(await readFile(setup)) + '  ' + path.basename(setup) + '\n');
   console.log(setup);
 } finally {

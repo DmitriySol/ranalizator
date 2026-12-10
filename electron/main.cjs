@@ -48,14 +48,17 @@ function createWindow() {
   });
 }
 
-if (!app.requestSingleInstanceLock()) {
-  app.quit();
-}
+const primary = app.requestSingleInstanceLock();
+if (!primary) app.quit();
 
 app.setAppUserModelId('com.ranalizator.app');
 
-app.whenReady().then(() => {
-  createWindow();
+if (primary) app.whenReady().then(() => {
+  if (app.isPackaged && process.platform === "win32") {
+    require("./startup.cjs").startWithUpdate(createWindow);
+  } else {
+    createWindow();
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
