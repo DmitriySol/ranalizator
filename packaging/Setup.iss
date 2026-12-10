@@ -1,7 +1,10 @@
-﻿[Setup]
+﻿#ifndef AppRelease
+  #error Build with npm run setup:windows
+#endif
+[Setup]
 AppId=Soldatoff.Ranalizator.Universal
 AppName=Ранализатор
-AppVersion=1.1.0
+AppVersion={#AppRelease}
 DefaultDirName={localappdata}\Programs\Ranalizator-Universal
 DefaultGroupName=Ранализатор
 PrivilegesRequired=lowest
@@ -14,7 +17,7 @@ DisableFinishedPage=yes
 ArchitecturesAllowed=x86os or x64os
 MinVersion=6.2
 OutputDir=..\release
-OutputBaseFilename=Ranalizator-Setup-1.1.0
+OutputBaseFilename=Ranalizator-Setup-{#AppRelease}
 Compression=lzma2/fast
 SolidCompression=no
 CloseApplications=yes

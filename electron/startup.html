@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<link rel="stylesheet" href="startup.css"><title>Ранализатор</title></head>
+<body><main>
+<img src="../dist/icon.svg" width="72" height="72" alt="">
+<h1>Ранализатор</h1>
+<p id="status" role="status">Проверяем обновления…</p>
+<progress id="progress" max="100" aria-label="Загрузка установщика" hidden></progress>
+<div><button id="install" hidden>Загрузить и установить</button>
+<button id="skip" hidden>Пропустить</button></div>
+</main><script src="startup-ui.js"></script></body></html>
