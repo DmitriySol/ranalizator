@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bandageGrad" x1="100" y1="100" x2="924" y2="924" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbbf24"/>
+      <stop offset="0.5" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="padGrad" x1="300" y1="300" x2="724" y2="724" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff7e6"/>
+      <stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dx="0" dy="10" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" rx="220" fill="url(#bgGrad)"/>
+
+  <g transform="rotate(-35 512 512)" filter="url(#shadow)">
+    <!-- Bandage body -->
+    <rect x="80" y="356" width="864" height="312" rx="156" fill="url(#bandageGrad)" stroke="#9a3412" stroke-width="6"/>
+
+    <!-- Center gauze pad -->
+    <rect x="340" y="406" width="344" height="212" rx="14" fill="url(#padGrad)" stroke="#b45309" stroke-width="4"/>
+
+    <!-- Perforation dots on pad -->
+    <g fill="#b45309">
+      <circle cx="400" cy="460" r="9"/>
+      <circle cx="460" cy="460" r="9"/>
+      <circle cx="520" cy="460" r="9"/>
+      <circle cx="580" cy="460" r="9"/>
+      <circle cx="640" cy="460" r="9"/>
+
+      <circle cx="400" cy="512" r="9"/>
+      <circle cx="460" cy="512" r="9"/>
+      <circle cx="520" cy="512" r="9"/>
+      <circle cx="580" cy="512" r="9"/>
+      <circle cx="640" cy="512" r="9"/>
+
+      <circle cx="400" cy="564" r="9"/>
+      <circle cx="460" cy="564" r="9"/>
+      <circle cx="520" cy="564" r="9"/>
+      <circle cx="580" cy="564" r="9"/>
+      <circle cx="640" cy="564" r="9"/>
+    </g>
+
+    <!-- Side perforation dots on adhesive -->
+    <g fill="#9a3412" opacity="0.75">
+      <circle cx="160" cy="430" r="10"/>
+      <circle cx="160" cy="490" r="10"/>
+      <circle cx="160" cy="540" r="10"/>
+      <circle cx="160" cy="594" r="10"/>
+      <circle cx="220" cy="430" r="10"/>
+      <circle cx="220" cy="490" r="10"/>
+      <circle cx="220" cy="540" r="10"/>
+      <circle cx="220" cy="594" r="10"/>
+      <circle cx="280" cy="430" r="10"/>
+      <circle cx="280" cy="490" r="10"/>
+      <circle cx="280" cy="540" r="10"/>
+      <circle cx="280" cy="594" r="10"/>
+
+      <circle cx="744" cy="430" r="10"/>
+      <circle cx="744" cy="490" r="10"/>
+      <circle cx="744" cy="540" r="10"/>
+      <circle cx="744" cy="594" r="10"/>
+      <circle cx="804" cy="430" r="10"/>
+      <circle cx="804" cy="490" r="10"/>
+      <circle cx="804" cy="540" r="10"/>
+      <circle cx="804" cy="594" r="10"/>
+      <circle cx="864" cy="430" r="10"/>
+      <circle cx="864" cy="490" r="10"/>
+      <circle cx="864" cy="540" r="10"/>
+      <circle cx="864" cy="594" r="10"/>
+    </g>
+
+    <!-- Highlight strip for gloss -->
+    <rect x="80" y="376" width="864" height="40" rx="20" fill="white" opacity="0.18"/>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "appId": "com.ranalizator.app",
+  "productName": "Ранализатор",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "artifactName": "${productName}-Setup-${version}.${ext}",
+  "files": [
+    "dist/**",
+    "electron/**",
+    "package.json"
+  ],
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "asar": true,
+  "compression": "normal",
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "build/icon.svg"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Ранализатор"
+  }
+}
